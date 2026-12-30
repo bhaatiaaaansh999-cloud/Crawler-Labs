@@ -1,0 +1,482 @@
+{
+ "bad_collision": {
+  "size": {
+   "ok": true,
+   "note": "Measures 184 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": false,
+   "note": "Link_11 is not on its pin at all."
+  },
+  "clearance": {
+   "ok": false,
+   "note": "Link_10 and Link_11 are 0.00 mm apart, need 0.08 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 29 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "bad_hole": {
+  "size": {
+   "ok": true,
+   "note": "Measures 183 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": false,
+   "note": "Open edges in Link_08."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 29 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "bad_inside_out": {
+  "size": {
+   "ok": true,
+   "note": "Measures 183 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": false,
+   "note": "Faces point inwards in Link_12."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 29 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "bad_loose_stone": {
+  "size": {
+   "ok": true,
+   "note": "Measures 183 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": false,
+   "note": "A stone in Link_18 is loose, 0.20 mm from its setting."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "bad_lost_stone": {
+  "size": {
+   "ok": true,
+   "note": "Measures 183 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": false,
+   "note": "28 stones, ordered 29."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "bad_pivot": {
+  "size": {
+   "ok": true,
+   "note": "Measures 183 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": false,
+   "note": "Link_15 is not on its pin at all."
+  },
+  "clearance": {
+   "ok": false,
+   "note": "Link_14 and Link_15 are 0.00 mm apart, need 0.08 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 29 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "bad_thin": {
+  "size": {
+   "ok": true,
+   "note": "Measures 183 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 29 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": false,
+   "note": "Link_01 is only 0.09 mm thick in places, need 0.6 mm."
+  }
+ },
+ "bad_units": {
+  "size": {
+   "ok": false,
+   "note": "Measures 183,352 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": false,
+   "note": "Link_01 is not on its pin at all."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 140.00 mm."
+  },
+  "stones": {
+   "ok": false,
+   "note": "A stone in Head is loose, 39.29 mm from its setting."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 607.61 mm."
+  }
+ },
+ "good_150": {
+  "size": {
+   "ok": true,
+   "note": "Measures 163 mm around the inside, ordered 162 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 24 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 26 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "good_170": {
+  "size": {
+   "ok": true,
+   "note": "Measures 183 mm around the inside, ordered 182 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 27 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 29 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "good_195": {
+  "size": {
+   "ok": true,
+   "note": "Measures 208 mm around the inside, ordered 207 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 31 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 33 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "good_large_small_stone": {
+  "size": {
+   "ok": true,
+   "note": "Measures 223 mm around the inside, ordered 222 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 33 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 35 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "good_largest": {
+  "size": {
+   "ok": true,
+   "note": "Measures 223 mm around the inside, ordered 222 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 33 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 35 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "good_odd": {
+  "size": {
+   "ok": true,
+   "note": "Measures 177 mm around the inside, ordered 176 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 26 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 28 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "good_small_big_stone": {
+  "size": {
+   "ok": true,
+   "note": "Measures 153 mm around the inside, ordered 152 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 22 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 24 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ },
+ "good_smallest": {
+  "size": {
+   "ok": true,
+   "note": "Measures 153 mm around the inside, ordered 152 mm."
+  },
+  "closed": {
+   "ok": true,
+   "note": "All 22 parts are closed."
+  },
+  "normals": {
+   "ok": true,
+   "note": "All faces point outwards."
+  },
+  "hinges": {
+   "ok": true,
+   "note": "Every ring is centred on its pin within 0.01 mm."
+  },
+  "clearance": {
+   "ok": true,
+   "note": "Tightest gap while bending is 0.14 mm."
+  },
+  "stones": {
+   "ok": true,
+   "note": "All 24 stones are held, largest play 0.04 mm."
+  },
+  "thickness": {
+   "ok": true,
+   "note": "Thinnest metal is 0.62 mm."
+  }
+ }
+}

@@ -1,0 +1,8 @@
+trimesh
+python-fcl
+numpy
+scipy
+rtree
+networkx
+shapely
+pytest

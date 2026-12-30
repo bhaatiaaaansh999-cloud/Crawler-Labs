@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crawlers Lab</title>
+<meta name="claude:search" content="An interactive three.js workshop for insect jewellery. Drag a wrist size slider and a gold centipede bracelet is built from code, link by link. Break it on purpose and see which automatic check catches the mistake, or turn six modelled pieces around and change their metal and stones. Deep wine background, gold and gems. A 3D product configurator and geometry testing demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,450&family=Instrument+Sans:wght@400;550&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#35101a;--deep:#220a11;--pale:#f7e3d6;--soft:#d3ada3;--gold:#f3a75c;--line:#6b3540}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wine);color:var(--pale);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-style:italic;font-weight:450;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}
+p{margin:0;max-width:62ch}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
+input{accent-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:relative;height:min(860px,100svh);min-height:620px;background:radial-gradient(80% 75% at 36% 46%,#7c2a35 0,#4c1723 48%,var(--wine) 100%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+header{position:absolute;left:max(3vw,16px);top:22px;z-index:1;pointer-events:none;max-width:420px}
+h1{font-size:clamp(34px,4.6vw,52px)}
+header p{margin-top:8px;color:#f0cfc2;max-width:32ch}
+#note{position:absolute;left:max(3vw,16px);bottom:24px;margin:0}
+#panel{position:absolute;right:max(2vw,16px);top:20px;bottom:20px;width:328px;background:#1f0910;border-radius:14px;padding:16px;overflow-y:auto;z-index:2}
+#modes{display:grid;grid-template-columns:1fr 1fr 1fr;background:#3b1520;border-radius:10px;padding:4px;margin-bottom:18px}
+#modes input,.pick input{position:absolute;opacity:0;pointer-events:none}
+#modes span{display:grid;place-items:center;min-height:44px;border-radius:7px;font-weight:550;font-size:15px;cursor:pointer}
+#modes input:checked+span{background:var(--pale);color:#2a0b13}
+#modes input:focus-visible+span,.pick input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.row{margin-bottom:14px}
+.row>label,.row>b{display:flex;justify-content:space-between;font-weight:400;font-size:15px;color:var(--soft)}
+.row output{color:var(--pale);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;margin:0;display:block}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.pick label{position:relative}
+.pick span{display:grid;place-items:center;min-height:40px;padding:0 13px;border-radius:20px;background:#3b1520;font-size:15px;cursor:pointer}
+.pick input:checked+span{background:var(--pale);color:#2a0b13}
+.pick .dot span{width:38px;min-height:38px;padding:0;font-size:0;background:var(--c);border:3px solid #1d080e;box-shadow:0 0 0 1px var(--line)}
+.pick .dot input:checked+span{box-shadow:0 0 0 2px var(--pale);background:var(--c)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--soft)}
+.facts dd{margin:0;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.25}
+#results{list-style:none;margin:16px 0 0;padding:0}
+#results li{display:grid;grid-template-columns:1fr auto;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+#results b{font-weight:550;font-size:15px}
+#results em{font-style:normal;font-weight:550}
+#results .ok em{color:#a7d9a0}
+#results .bad{background:#8f1f2c;margin:0 -10px;padding:9px 10px;border-radius:8px;border-color:transparent}
+#results .bad+li{border-color:transparent}
+#results span{grid-column:1/-1;color:var(--soft)}
+#results .bad span{color:#ffe1d6}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px}
+.small{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:760px){
+ #stage{height:auto;min-height:0;display:flex;flex-direction:column}
+ #stage canvas{position:sticky;top:0;height:50svh;flex:none;z-index:3;background:radial-gradient(90% 80% at 50% 50%,#7c2a35 0,#4c1723 55%,var(--wine) 100%)}
+ #panel{position:static;width:auto;border-radius:0;overflow:visible;padding:14px 16px 24px;background:var(--deep)}
+ #note{bottom:auto;top:calc(50svh - 44px)}
+ #note,header{z-index:4}header{top:14px}#intro{display:none}
+ #faults,#pieces{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px}#faults label,#pieces label{flex:none}
+}
+</style>
+<main id="stage">
+  <header>
+    <h1>Crawlers Lab</h1>
+    <p id="intro">A bracelet that is built by code, and code that finds out if it was built right.</p>
+  </header>
+  <p id="note" role="status">Getting the 3D ready</p>
+  <aside id="panel" aria-label="Controls">
+    <div id="modes" role="radiogroup" aria-label="What to look at">
+      <label><input type="radio" name="mode" id="m-code" value="code" checked><span>Build it</span></label>
+      <label><input type="radio" name="mode" id="m-break" value="break"><span>Break it</span></label>
+      <label><input type="radio" name="mode" id="m-collection" value="collection"><span>Collection</span></label>
+    </div>
+    <div id="p-code">
+      <div class="row"><label for="wrist">Wrist size <output id="wristNow"></output></label><input type="range" id="wrist" min="140" max="210" step="1"></div>
+      <div class="row"><label for="stone">Stone size</label><input type="range" id="stone" min="3" max="4.4" step="0.1"></div>
+      <div class="row"><label for="legReach">Leg length</label><input type="range" id="legReach" min="8" max="13" step="0.1"></div>
+      <div class="row"><label for="legSweep">Leg angle</label><input type="range" id="legSweep" min="0" max="5" step="0.1"></div>
+      <div class="row"><label for="open">Open it flat</label><input type="range" id="open" min="0" max="1" step="0.01" value="0"></div>
+      <div class="row"><b>Metal</b><div class="pick" id="metals"></div></div>
+      <div class="row"><b>Stones</b><div class="pick" id="stones"></div></div>
+      <dl class="facts">
+        <div><dt>Links needed</dt><dd id="links"></dd></div>
+        <div><dt>Hinge to hinge</dt><dd id="pitch"></dd></div>
+        <div><dt>Stones to set</dt><dd id="gems"></dd></div>
+        <div><dt>Built in</dt><dd id="time"></dd></div>
+      </dl>
+    </div>
+    <div id="p-break" hidden>
+      <div class="pick" id="faults"></div>
+      <p class="small" id="faultText"></p>
+      <ul id="results"></ul>
+      <p class="small">These results were recorded from the Python checker, which only sees the exported file.</p>
+    </div>
+    <div id="p-collection" hidden>
+      <div class="pick" id="pieces"></div>
+      <div class="row" style="margin-top:18px"><b>Metal</b><div class="pick" id="pMetals"></div></div>
+      <div class="row"><b>Stones</b><div class="pick" id="pStones"></div></div>
+      <div class="row"><label for="apart">Pull apart</label><input type="range" id="apart" min="0" max="1" step="0.01" value="0"></div>
+      <label class="check"><input type="checkbox" id="wire"> Show the mesh</label>
+      <dl class="facts"><div><dt>Triangles</dt><dd id="tris"></dd></div></dl>
+    </div>
+  </aside>
+</main>
+
+<style>
+#how{background:var(--pale);color:#2a0b13}
+#how .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+#how p{margin-top:16px}
+#plan{width:100%;display:block;overflow:visible}
+#plan ellipse{fill:none;stroke:#2a0b13;stroke-width:.35;stroke-dasharray:1.4 1.2}
+#plan line{stroke:#a3402f;stroke-width:1.5;stroke-linecap:round}
+#plan .head{stroke:#2a0b13;stroke-width:2.6}#plan .tail{stroke:#2a0b13;stroke-width:1.5}
+#plan circle{fill:var(--pale);stroke:#2a0b13;stroke-width:.45}
+#plan text{text-anchor:middle;font:italic 450 7px "Bodoni Moda",Didot,serif;fill:#2a0b13}
+#plan .sub{font:400 3.6px "Instrument Sans",sans-serif}
+@media(max-width:760px){#how .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="in">
+  <div>
+    <h2>How do you close a chain of stiff links around an oval wrist?</h2>
+    <p>A link cannot bend, so hinge to hinge is always a straight line. The code picks a whole number of links, steps around the oval one link at a time, and keeps adjusting the link length until the last step lands exactly on the first.</p>
+    <p>Every link then comes out the same length. A workshop needs one mould for the whole bracelet, not one for each position.</p>
+    <p>The drawing is the live answer for the wrist size set above. The dashed line is the skin plus 12 mm of room to move.</p>
+  </div>
+  <svg id="plan" viewBox="-37 -33 74 66" role="img" aria-label="Top view of the chain around the wrist"></svg>
+</div></section>
+
+<style>
+#checks{background:var(--deep)}
+#checks p{margin-top:16px;color:var(--soft)}
+#checks ol{list-style:none;margin:clamp(24px,4vw,44px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 36px}
+#checks li{padding:18px 0;border-top:1px solid var(--line)}
+#checks b{display:block;font-weight:550;font-size:18px}
+#checks li span{display:block;color:var(--soft)}
+#checks li strong{display:block;font-weight:400;color:var(--gold);margin-top:4px}
+</style>
+<section class="band" id="checks"><div class="in">
+  <h2>Seven questions a jeweller would ask</h2>
+  <p>The checker is written in Python and never sees the generator. It opens the exported file, measures it, and compares it with what was ordered. It is tested on eight good bracelets, including the smallest and largest the sliders allow, and on eight that were broken on purpose.</p>
+  <ol>
+    <li><b>Does it fit?</b><span>Look outwards from the middle in 360 directions and measure the space inside.</span><strong data-check="size"></strong></li>
+    <li><b>Is every part a closed solid?</b><span>Any open edge means the metal has no inside.</span><strong data-check="closed"></strong></li>
+    <li><b>Do the faces point outwards?</b><span>Add up the volume. An inside out part comes out negative.</span><strong data-check="normals"></strong></li>
+    <li><b>Is each ring on its pin?</b><span>Slice through every hinge and compare the two centres.</span><strong data-check="hinges"></strong></li>
+    <li><b>Can it move without scraping?</b><span>Bend each hinge three ways and measure the gap to its neighbour.</span><strong data-check="clearance"></strong></li>
+    <li><b>Are the stones held?</b><span>Count them, make sure no metal cuts into one, then try to lift each one out.</span><strong data-check="stones"></strong></li>
+    <li><b>Can it be cast?</b><span>Stand on the surface at thousands of points and measure straight through.</span><strong data-check="thickness"></strong></li>
+  </ol>
+</div></section>
+
+<style>
+#made .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px 36px}
+#made h2{grid-column:1/-1}
+#made p{color:#ecc9bd}
+#made b{font-weight:550;color:var(--pale);display:block;margin-bottom:4px}
+</style>
+<section class="band" id="made"><div class="in">
+  <h2>What is under the hood</h2>
+  <p><b>The bracelet is geometry from numbers</b>Shells, hinges, claws, legs and stones are all made in three.js when you move a slider. No model file is loaded.</p>
+  <p><b>The stones are traced</b>A shader reads the flat facets of each stone and follows the light as it bounces inside, up to six times, before it comes out.</p>
+  <p><b>The collection was shrunk for phones</b>Six modelled pieces went from 14.4 MB to 2.8 MB. Metal lost triangles, stones kept every facet.</p>
+  <p><b>Who did what</b>Crawlers is a personal concept by Ansh Bhatia, who directed and rendered the collection. The six models here and this code were made with Claude. Not affiliated with any fashion house.</p>
+</div></section>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script>
+addEventListener('error', () => { const n = document.getElementById('note'); if (n.textContent === 'Getting the 3D ready') n.textContent = 'The 3D view could not start in this browser. Everything below still reads fine.'; }, true);
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

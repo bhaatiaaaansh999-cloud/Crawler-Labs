@@ -1,0 +1,35 @@
+{
+  "name": "crawlers-lab",
+  "version": "1.0.0",
+  "description": "A bracelet built by code, and code that checks it",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "build": "node tools/export.mjs --all",
+    "check": "python3 -m pytest -q checks",
+    "report": "python3 checks/run.py --all && cp build/report.json models/report.json"
+  },
+  "keywords": [
+    "three.js",
+    "procedural",
+    "geometry",
+    "glsl",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.179.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.2.1",
+    "@gltf-transform/extensions": "^4.2.1",
+    "@gltf-transform/functions": "^4.2.1",
+    "meshoptimizer": "^0.24.0",
+    "three-mesh-bvh": "^0.9.1"
+  },
+  "private": true
+}
